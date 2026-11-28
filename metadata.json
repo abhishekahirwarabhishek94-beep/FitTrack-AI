@@ -1,0 +1,6 @@
+{
+  "name": "FitTrack AI",
+  "description": "Train Smart. Live Strong. Premium fitness, workout logging, nutrition & hydration tracking, and Gemini AI fitness coaching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

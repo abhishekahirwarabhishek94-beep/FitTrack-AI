@@ -1,0 +1,306 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated athlete profile and preferences stored per user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "experienceLevel": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "equipment": { "type": "array", "description": "Selected training equipment identifiers (max 8)." },
+        "workoutDaysPerWeek": { "type": "integer" },
+        "preferredSplit": { "type": "string", "maxLength": 60 },
+        "calorieGoal": { "type": "number" },
+        "proteinGoalG": { "type": "number" },
+        "carbsGoalG": { "type": "number" },
+        "fatGoalG": { "type": "number" },
+        "hydrationGoalMl": { "type": "number" },
+        "weightUnit": { "type": "string", "enum": ["kg", "lb"] },
+        "onboardingCompleted": { "type": "boolean" },
+        "aiContextConsent": { "type": "boolean" },
+        "quietHoursStart": { "type": "string", "maxLength": 5, "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+        "quietHoursEnd": { "type": "string", "maxLength": 5, "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+        "remindersEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "experienceLevel",
+        "equipment",
+        "workoutDaysPerWeek",
+        "preferredSplit",
+        "calorieGoal",
+        "proteinGoalG",
+        "carbsGoalG",
+        "fatGoalG",
+        "hydrationGoalMl",
+        "weightUnit",
+        "onboardingCompleted",
+        "aiContextConsent",
+        "quietHoursStart",
+        "quietHoursEnd",
+        "remindersEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkoutSession": {
+      "title": "WorkoutSession",
+      "description": "Completed strength or conditioning workout session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 100 },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "durationSeconds": { "type": "integer" },
+        "totalVolume": { "type": "number" },
+        "completedSets": { "type": "integer" },
+        "exercises": { "type": "array", "description": "Logged exercises and sets (max 30)." },
+        "notes": { "type": "string", "maxLength": 500 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "title",
+        "dateKey",
+        "durationSeconds",
+        "totalVolume",
+        "completedSets",
+        "exercises",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkoutRoutine": {
+      "title": "WorkoutRoutine",
+      "description": "Custom reusable workout template.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "exerciseIds": { "type": "array", "description": "Catalog exercise IDs (max 25)." },
+        "defaultSets": { "type": "integer" },
+        "defaultReps": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "description",
+        "exerciseIds",
+        "defaultSets",
+        "defaultReps",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MealEntry": {
+      "title": "MealEntry",
+      "description": "Logged food or meal item with explicit estimation labeling.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "category": { "type": "string", "enum": ["breakfast", "lunch", "dinner", "snacks"] },
+        "name": { "type": "string", "maxLength": 120 },
+        "servingLabel": { "type": "string", "maxLength": 60 },
+        "servings": { "type": "number" },
+        "calories": { "type": "number" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "isEstimated": { "type": "boolean" },
+        "sourceNote": { "type": "string", "maxLength": 120 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "dateKey",
+        "category",
+        "name",
+        "servingLabel",
+        "servings",
+        "calories",
+        "proteinG",
+        "carbsG",
+        "fatG",
+        "isEstimated",
+        "sourceNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HydrationEntry": {
+      "title": "HydrationEntry",
+      "description": "Single logged water intake record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "amountMl": { "type": "integer" },
+        "label": { "type": "string", "maxLength": 60 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "dateKey", "amountMl", "label", "createdAt"]
+    },
+    "DailyHabits": {
+      "title": "DailyHabits",
+      "description": "Daily habit checkboxes and optional manual steps.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "sleepTarget": { "type": "boolean" },
+        "stepsTarget": { "type": "boolean" },
+        "mobilityDone": { "type": "boolean" },
+        "proteinTarget": { "type": "boolean" },
+        "manualSteps": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "sleepTarget", "stepsTarget", "mobilityDone", "proteinTarget", "manualSteps", "updatedAt"]
+    },
+    "CoachMessage": {
+      "title": "CoachMessage",
+      "description": "Persisted AI Coach conversation message.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "maxLength": 8000 },
+        "topic": { "type": "string", "maxLength": 60 },
+        "usedTrackedContext": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "role", "content", "topic", "usedTrackedContext", "createdAt"]
+    },
+    "ChallengeProgress": {
+      "title": "ChallengeProgress",
+      "description": "User enrollment and daily progress check-ins for a community fitness challenge.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "challengeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "joinedDateKey": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "completedDateKeys": { "type": "array", "description": "Unique YYYY-MM-DD dates completed by user (max 365)." },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "challengeId", "joinedDateKey", "completedDateKeys", "status", "createdAt", "updatedAt"]
+    },
+    "GameSession": {
+      "title": "GameSession",
+      "description": "Completed FitTrack Arena 3D reflex sprint score record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "score": { "type": "integer" },
+        "distanceMeters": { "type": "integer" },
+        "orbsCollected": { "type": "integer" },
+        "maxCombo": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "dateKey", "score", "distanceMeters", "orbsCollected", "maxCombo", "durationSeconds", "createdAt"]
+    },
+    "SavedOutdoorSpot": {
+      "title": "SavedOutdoorSpot",
+      "description": "User-bookmarked outdoor gym, park, trail, or track storing only Google Maps place_id and user label.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "placeId": { "type": "string", "maxLength": 256, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customLabel": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "enum": ["gym", "park", "trail", "track"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "placeId", "customLabel", "category", "createdAt"]
+    },
+    "CoachDailyUsage": {
+      "title": "CoachDailyUsage",
+      "description": "Per-day AI Coach message counter enforcing fair daily usage limits.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "count": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "count", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and training/nutrition preferences."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutSession" },
+      "description": "Completed workout sessions belonging to the user."
+    },
+    "/users/{userId}/routines/{routineId}": {
+      "schema": { "$ref": "#/entities/WorkoutRoutine" },
+      "description": "Custom workout routines created by the user."
+    },
+    "/users/{userId}/customRoutines/{routineId}": {
+      "schema": { "$ref": "#/entities/WorkoutRoutine" },
+      "description": "Custom workout split routines created by the user."
+    },
+    "/users/{userId}/meals/{mealId}": {
+      "schema": { "$ref": "#/entities/MealEntry" },
+      "description": "Nutrition food log entries belonging to the user."
+    },
+    "/users/{userId}/hydration/{entryId}": {
+      "schema": { "$ref": "#/entities/HydrationEntry" },
+      "description": "Hydration log entries belonging to the user."
+    },
+    "/users/{userId}/habits/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyHabits" },
+      "description": "Daily habit tracking document keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/coachMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/CoachMessage" },
+      "description": "AI Coach message history belonging to the user."
+    },
+    "/users/{userId}/challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/ChallengeProgress" },
+      "description": "User challenge enrollments and progress check-in dates."
+    },
+    "/users/{userId}/gameSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/GameSession" },
+      "description": "Completed FitTrack Arena 3D game sessions and high scores."
+    },
+    "/users/{userId}/savedPlaces/{spotId}": {
+      "schema": { "$ref": "#/entities/SavedOutdoorSpot" },
+      "description": "User-bookmarked Google Maps place IDs for nearby gyms, parks, and running trails."
+    },
+    "/users/{userId}/coachUsage/{dateKey}": {
+      "schema": { "$ref": "#/entities/CoachDailyUsage" },
+      "description": "Daily AI Coach message count keyed by YYYY-MM-DD."
+    }
+  }
+}
